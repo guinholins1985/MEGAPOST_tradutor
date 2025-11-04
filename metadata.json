@@ -1,0 +1,5 @@
+{
+  "name": "Marketplace Ad Translator",
+  "description": "An automatic ad translator for various languages. Simply provide a product marketplace URL, and the app will extract the title, description, tags, hashtags, and keywords, then translate them into major world languages using the Gemini API.",
+  "requestFramePermissions": []
+}
