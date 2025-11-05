@@ -52,7 +52,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
 
       <div className="space-y-2">
         <div className="flex justify-between items-center">
-          <h4 className="font-semibold text-medium-text">Title</h4>
+          <h4 className="font-semibold text-medium-text">Título</h4>
           <CopyButton textToCopy={details.title} />
         </div>
         <p className="bg-dark-bg p-3 rounded-md text-light-text">{details.title}</p>
@@ -60,7 +60,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
 
       <div className="space-y-2">
         <div className="flex justify-between items-center">
-          <h4 className="font-semibold text-medium-text">Description</h4>
+          <h4 className="font-semibold text-medium-text">Descrição</h4>
           <CopyButton textToCopy={details.description} />
         </div>
         <p className="bg-dark-bg p-3 rounded-md text-gray-300 text-sm whitespace-pre-wrap max-h-48 overflow-y-auto">
@@ -70,7 +70,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
 
       <TagList items={details.tags} title="Tags" />
       <TagList items={details.hashtags} title="Hashtags" />
-      <TagList items={details.keywords} title="Keywords" />
+      <TagList items={details.keywords} title="Palavras-chave" />
     </div>
   );
 };

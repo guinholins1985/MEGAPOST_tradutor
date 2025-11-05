@@ -15,7 +15,7 @@ const App: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!url.trim()) {
-      setError('Please enter a valid URL.');
+      setError('Por favor, insira uma URL válida.');
       return;
     }
 
@@ -29,7 +29,7 @@ const App: React.FC = () => {
     } catch (err) {
       console.error(err);
       setError(
-        'Failed to process the request. Please check the URL or your API key and try again.'
+        'Falha ao processar a solicitação. Verifique a URL ou sua chave de API e tente novamente.'
       );
     } finally {
       setIsLoading(false);
@@ -41,10 +41,10 @@ const App: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <header className="text-center mb-8">
           <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-brand-primary to-brand-secondary text-transparent bg-clip-text mb-2">
-            Marketplace Ad Translator
+            Tradutor de Anúncios de Marketplace
           </h1>
           <p className="text-lg text-medium-text">
-            Extract and translate product listings into multiple languages instantly.
+            Extraia e traduza anúncios de produtos para vários idiomas instantaneamente.
           </p>
         </header>
 
@@ -68,10 +68,10 @@ const App: React.FC = () => {
             <div className="mt-10 space-y-10">
               <div>
                 <h2 className="text-3xl font-bold mb-4 text-center">
-                  Original Extracted Ad
+                  Anúncio Original Extraído
                 </h2>
                 <ResultCard
-                  title="Original Listing"
+                  title="Anúncio Original"
                   details={resultData.original}
                   isOriginal={true}
                 />
@@ -79,7 +79,7 @@ const App: React.FC = () => {
 
               <div>
                 <h2 className="text-3xl font-bold mb-6 text-center">
-                  Translations
+                  Traduções
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {resultData.translations.map((item) => (
@@ -96,7 +96,7 @@ const App: React.FC = () => {
         </main>
 
         <footer className="text-center mt-12 text-medium-text text-sm">
-          <p>Powered by Gemini API</p>
+          <p>Desenvolvido com a API Gemini</p>
         </footer>
       </div>
     </div>

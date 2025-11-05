@@ -38,7 +38,7 @@ export const URLInputForm: React.FC<URLInputFormProps> = ({
           type="url"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://marketplace.com/product/..."
+          placeholder="https://marketplace.com.br/produto/..."
           className="w-full bg-dark-bg border border-dark-border rounded-md py-2.5 pl-10 pr-4 text-light-text focus:ring-2 focus:ring-brand-primary focus:border-brand-primary transition duration-200"
           required
           disabled={isLoading}
@@ -71,10 +71,10 @@ export const URLInputForm: React.FC<URLInputFormProps> = ({
                 d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
               ></path>
             </svg>
-            Processing...
+            Processando...
           </>
         ) : (
-          'Translate'
+          'Traduzir'
         )}
       </button>
     </form>

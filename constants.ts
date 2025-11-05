@@ -1,15 +1,15 @@
 
 export const TARGET_LANGUAGES: string[] = [
-  'English',
-  'Spanish',
-  'Mandarin Chinese',
+  'Inglês',
+  'Espanhol',
+  'Chinês Mandarim',
   'Hindi',
-  'French',
-  'Arabic',
-  'Portuguese',
-  'Russian',
-  'German',
-  'Japanese',
-  'Korean',
-  'Italian'
+  'Francês',
+  'Árabe',
+  'Português',
+  'Russo',
+  'Alemão',
+  'Japonês',
+  'Coreano',
+  'Italiano'
 ];

@@ -31,7 +31,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({ textToCopy }) => {
       className={`px-2 py-1 text-xs rounded-md flex items-center gap-1 transition-colors duration-200 ${copied ? 'bg-green-600 text-white' : 'bg-gray-600 hover:bg-gray-500 text-gray-300'}`}
     >
       {Icon}
-      <span>{copied ? 'Copied' : 'Copy'}</span>
+      <span>{copied ? 'Copiado' : 'Copiar'}</span>
     </button>
   );
 };
