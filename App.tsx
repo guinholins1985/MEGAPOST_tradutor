@@ -28,8 +28,9 @@ const App: React.FC = () => {
       setResultData(data);
     } catch (err) {
       console.error(err);
+      const message = err instanceof Error ? err.message : 'Ocorreu um erro desconhecido.';
       setError(
-        'Falha ao processar a solicitação. Verifique a URL ou sua chave de API e tente novamente.'
+        `Falha ao processar a solicitação. Por favor, verifique a URL e tente novamente. Detalhes: ${message}`
       );
     } finally {
       setIsLoading(false);

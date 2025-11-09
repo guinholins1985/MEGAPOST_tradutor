@@ -3,14 +3,6 @@ import { GoogleGenAI, Type } from '@google/genai';
 import { TARGET_LANGUAGES } from '../constants';
 import { ApiResponse } from '../types';
 
-const API_KEY = process.env.API_KEY;
-
-if (!API_KEY) {
-  throw new Error('API_KEY is not set in environment variables');
-}
-
-const ai = new GoogleGenAI({ apiKey: API_KEY });
-
 const adDetailsSchema = {
   type: Type.OBJECT,
   properties: {
@@ -63,6 +55,14 @@ const responseSchema = {
 
 
 export const generateTranslations = async (url: string): Promise<ApiResponse> => {
+  const API_KEY = process.env.API_KEY;
+
+  if (!API_KEY) {
+    throw new Error('A chave de API do Gemini não foi encontrada. Verifique a configuração do ambiente.');
+  }
+
+  const ai = new GoogleGenAI({ apiKey: API_KEY });
+
   const prompt = `Com base na URL de marketplace fornecida, atue como um especialista em análise de e-commerce e tradutor multilíngue. Primeiro, extraia o título do produto, uma descrição detalhada, tags relevantes, hashtags e palavras-chave principais. Segundo, traduza o texto extraído para os seguintes idiomas: ${TARGET_LANGUAGES.join(
     ', '
   )}. Forneça a saída como um único objeto JSON aderindo ao esquema fornecido. Não inclua nenhum texto, formatação de markdown ou blocos de código fora do objeto JSON. A URL é: ${url}`;
@@ -76,7 +76,13 @@ export const generateTranslations = async (url: string): Promise<ApiResponse> =>
     },
   });
 
-  const jsonString = response.text.trim();
+  let jsonString = response.text.trim();
+  if (jsonString.startsWith('```json')) {
+    jsonString = jsonString.substring(7, jsonString.length - 3).trim();
+  } else if (jsonString.startsWith('```')) {
+    jsonString = jsonString.substring(3, jsonString.length - 3).trim();
+  }
+
   try {
     const parsedJson = JSON.parse(jsonString);
     return parsedJson as ApiResponse;
